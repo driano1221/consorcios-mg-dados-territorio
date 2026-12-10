@@ -53,6 +53,9 @@ svg.map{display:block;width:100%;height:clamp(340px,50vh,560px);touch-action:non
 #est .roads.l{stroke:#7f9ab3;stroke-width:.35;stroke-opacity:.55}#est .roads.e{stroke:#3e6283;stroke-width:.8}#est .roads.f{stroke:#173a5e;stroke-width:1.5}
 #est.dist .roads.l{display:none}#est.dist .roads.e{stroke:#173a5e;stroke-opacity:.45;stroke-width:.6}#est.dist .roads.f{stroke:#0e2a47;stroke-opacity:.75;stroke-width:1.1}
 #est.semvias .roads{display:none}
+.lg{stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.lg.p{stroke:#1c9aa8;stroke-width:1.3}.lg.o{stroke:#0b3c6f;stroke-width:3.2}.lgp{fill:#1c9aa8;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+#est.lig .roads.l{display:none}#est.lig .roads.e{stroke:#3e6283;stroke-opacity:.22;stroke-width:.6}#est.lig .roads.f{stroke:#173a5e;stroke-opacity:.35;stroke-width:1}
+.leg .ln{width:22px;height:0;border-radius:0;border-top:2px solid #1c9aa8}.leg .ln.o{border-top:3px solid #0b3c6f}.leg .sq{border-radius:2px;background:#d6eef1;border:1px solid #9fcfd6}
 .ufl{fill:none;stroke:#7c8fa3;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
 #det .ufs{fill:#eef1ee}#det .muni{fill:none;stroke:#b5c2b8;stroke-dasharray:5 4;cursor:default}#det .muni:hover{stroke-width:.4}
 #det .roads.l{stroke:#d6dcd8;stroke-width:1.2}#det .roads.e{stroke:#c3ccc6;stroke-width:2.4}#det .roads.f{stroke:#b4bfb8;stroke-width:3.4}
@@ -83,6 +86,7 @@ footer{font-size:13px;color:var(--mu);border-top:1px solid #d3dae2;margin-top:14
 @media(max-width:640px){.filtros,.cards{grid-template-columns:1fr}.card .ico,.ip small,.marcas .sep{display:none}.card:has(.ico) .v,.card:has(.ico) .d{padding-right:0}.marcas{gap:8px}.marcas .m1{height:30px}.marcas .m2{height:32px}.ip img{height:26px}nav a{padding:6px 8px;font-size:13px}svg.map{height:340px}.seg button{padding:4px 7px;font-size:12.5px}.seg{right:10px;top:52px;left:10px;justify-content:center}.ctl{left:10px;right:auto}.card .v{font-size:21px}.busca{width:100%}}
 [hidden]{display:none!important}
 @media(max-width:760px){td:first-child,th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--ln)}td:first-child{background:#fff}tr.on td:first-child{box-shadow:inset 4px 0 #1f5f96,1px 0 0 var(--ln)}}
+@media(max-width:760px){#legE{position:static;margin:8px;max-width:none;box-shadow:none}}
 </style></head><body>
 <svg style="display:none"><defs>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -101,13 +105,13 @@ footer{font-size:13px;color:var(--mu);border-top:1px solid #d3dae2;margin-top:14
 <main class="wrap">
 <div class="crumb">Consórcios de Saúde • Distâncias Rodoviárias • Minas Gerais • Cenário Clínico 2019</div>
 <div class="tt"><div><h1>Mapa 2 de Minas Gerais · Distâncias rodoviárias usadas nos modelos</h1>
-<p>Quais destinos entraram no cálculo do consórcio, a que distância e como se comparam com a rota reconstruída hoje?</p></div>
+<p>Comece pelo consórcio: o mapa liga cada município que pagou a ele em 2019 aos municípios onde ele tinha unidades, com a distância usada no modelo.</p></div>
 <button id="csv"><svg class="i"><use href="#i-dl"/></svg>Exportar dados da seleção (CSV)</button></div>
 
 <section class="box filtros" aria-label="Filtros">
-<div><label for="fo">Município de Origem (853 disponíveis)</label><div class="campo tg"><svg class="i"><use href="#i-pin"/></svg><input id="fo" list="lo" autocomplete="off" spellcheck="false"><span class="tag">Sede de origem</span></div><datalist id="lo"></datalist></div>
-<div><label for="fc">Consórcio (53 disponíveis)</label><div class="campo"><input id="fc" list="lc" autocomplete="off" spellcheck="false" style="padding-left:12px"></div><datalist id="lc"></datalist></div>
-<div><label for="fd">Município de Destino</label><div class="campo pin tg"><svg class="i"><use href="#i-pin"/></svg><select id="fd"></select><span class="tag ok" id="fdt">Selecionado</span></div></div>
+<div><label for="fc">1 · Consórcio (53)</label><div class="campo"><input id="fc" list="lc" autocomplete="off" spellcheck="false" style="padding-left:12px"></div><datalist id="lc"></datalist></div>
+<div><label for="fd">2 · Destino: onde o consórcio tinha unidades</label><div class="campo pin tg"><svg class="i"><use href="#i-pin"/></svg><select id="fd"></select><span class="tag ok" id="fdt">Selecionado</span></div></div>
+<div><label for="fo">3 · Município de Origem (853)</label><div class="campo tg"><svg class="i"><use href="#i-pin"/></svg><input id="fo" list="lo" autocomplete="off" spellcheck="false"><span class="tag">Sede de origem</span></div><datalist id="lo"></datalist></div>
 <div><button id="reset" style="min-height:40px"><svg class="i"><use href="#i-rot"/></svg>Restaurar consulta inicial</button></div>
 <div class="cen"><b>Cenário Clínico Principal 2019</b><br>853 origens · 53 consórcios · 56 destinos</div>
 <div class="aviso" id="aviso" role="status"></div>
@@ -118,13 +122,13 @@ footer{font-size:13px;color:var(--mu);border-top:1px solid #d3dae2;margin-top:14
 <svg class="ico" viewBox="0 0 70 62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 54s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="14" cy="39" r="3.2"/><path d="M52 30s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13z"/><circle cx="52" cy="17" r="2.8"/><path d="M52 34c0 6-14 3-14 11s12 5 12 11-10 4-14 4"/></svg></div>
 <div class="box card"><small>Consórcio Escolhido</small><span class="bd badge">Consórcio de Saúde</span><div class="v" id="c2"></div><div class="d" id="c2d"></div></div>
 <div class="box card"><small>Ligação em Foco</small><span class="bd badge ok" id="c3b" hidden></span><div class="v" id="c3"></div><div class="d" id="c3d"></div></div>
-<div class="box card"><small>Destinos do Consórcio</small><div class="c4h"><div class="v" id="c4"></div><div class="barra" id="c4b"></div></div><div class="d" id="c4d"></div></div>
+<div class="box card"><small id="c4t">Destinos do Consórcio</small><div class="c4h"><div class="v" id="c4"></div><div class="barra" id="c4b"></div></div><div class="d" id="c4d"></div></div>
 </section>
 
 <section class="mapas">
-<div class="box"><h2>Minas Gerais — Rede Rodoviária e Distâncias</h2>
+<div class="box"><h2 id="tE">Minas Gerais — Ligações e Distâncias</h2>
 <div class="fig"><svg class="map" id="est" role="img" aria-label="Mapa de Minas Gerais com municípios e rodovias"></svg>
-<div class="seg" role="group" aria-label="Camada"><button id="vMalha" aria-pressed="true">Malha rodoviária de Minas</button><button id="vDist" aria-pressed="false">Distâncias até o destino</button></div>
+<div class="seg" role="group" aria-label="Camada"><button id="vLig" aria-pressed="true">Ligações</button><button id="vDist" aria-pressed="false">Distâncias</button><button id="vMalha" aria-pressed="false">Malha viária</button></div>
 <div class="ctl"><span class="pm"><button data-z="est" data-f=".6" aria-label="Aproximar">+</button><button data-z="est" data-f="1.6" aria-label="Afastar">−</button></span><button id="fitE"><svg class="i"><use href="#i-fit"/></svg>Enquadrar</button><button id="lay" aria-pressed="true" aria-label="Mostrar ou ocultar rodovias" title="Mostrar ou ocultar rodovias"><svg class="i"><use href="#i-lay"/></svg></button></div>
 <div class="leg" id="legE"></div></div>
 <p class="rodape" id="rodE"></p></div>
@@ -166,7 +170,7 @@ const km=m=>nf(m/1000,3)+' km',sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v)/1000,
 const nome=i=>D.munis[i][1],col={};D.dests.forEach((d,k)=>col[d]=k);
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const INI={o:D.munis.findIndex(m=>m[0]=='3130101'),c:D.cons.findIndex(c=>c.s=='CISMEP'),d:D.munis.findIndex(m=>m[0]=='3109006')};
-const S={o:INI.o,c:INI.c,d:INI.d,vista:'malha',det:'lig',falhas:{},calc:{},aberto:{}};
+const S={o:INI.o,c:INI.c,d:INI.d,vista:'lig',det:'lig',falhas:{},calc:{},aberto:{}};
 // ---- projeção EPSG:5880 (policônica, SIRGAS 2000/GRS80) em unidades SVG de 10 m ----
 const A=6378137,F=1/298.257222101,E2=2*F-F*F,E4=E2*E2,E6=E4*E2;
 const Mf=f=>A*((1-E2/4-3*E4/64-5*E6/256)*f-(3*E2/8+3*E4/32+45*E6/1024)*Math.sin(2*f)+(15*E4/256+45*E6/1024)*Math.sin(4*f)-35*E6/3072*Math.sin(6*f));
@@ -186,7 +190,7 @@ const E=base($('#est'),true),T=base($('#det'),false);
 // ---- enquadramento (viewBox), zoom e arraste ----
 const VB={};
 function setVB(id,v){VB[id]=v;$('#'+id).setAttribute('viewBox',v.map(Math.round).join(' '));marcas(id)}
-function reserva(id){const H=$('#'+id).clientHeight||400;if(id!='det')return[44/H,0];const i=$('#infoD');return[86/H,getComputedStyle(i).position=='absolute'?(i.offsetHeight+16)/H:0]}
+function reserva(id){const H=$('#'+id).clientHeight||400;if(id!='det'){const l=$('#legE');return[50/H,l.hidden||getComputedStyle(l).position!='absolute'?0:(l.offsetHeight+18)/H]}const i=$('#infoD');return[86/H,getComputedStyle(i).position=='absolute'?(i.offsetHeight+16)/H:0]}
 function fit(id,b,pad,minw){const s=$('#'+id),W=s.clientWidth||600,H=s.clientHeight||400,[rt,rb]=reserva(id),Hu=H*(1-rt-rb);
  const bw=Math.max(b[2]-b[0],minw),bh=Math.max(b[3]-b[1],minw*.5),k=Math.max(bw/W,bh/Hu)*(1+pad),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
  setVB(id,[cx-W*k/2,cy-Hu*k/2-H*rt*k,W*k,H*k])}
@@ -229,22 +233,26 @@ $('#fc').addEventListener('change',e=>{const i=achaC(e.target.value);if(i<0){avi
 $('#fd').addEventListener('change',e=>setD(e.target.value===''?null:+e.target.value));
 ['fo','fc'].forEach(id=>$('#'+id).addEventListener('focus',e=>e.target.select()));
 function setO(i){S.o=i;S.det=S.d==null?'todos':'lig';render()}
-function setC(i){S.c=i;const ds=D.cons[i].d.map(d=>d[0]);S.d=ds.includes(S.d)?S.d:(ds.length==1?ds[0]:null);S.det=S.d==null?'todos':'lig';S.aberto={};$('#ft').value='';render()}
+function listaO(c){const pg=new Set(c.p);$('#lo').innerHTML=[...c.p].sort((a,b)=>nome(a).localeCompare(nome(b),'pt')).map(i=>`<option value="${nome(i)} (MG)" label="pagou ao ${c.s} em 2019">`).join('')+ordO.filter(i=>!pg.has(i)).map(i=>`<option value="${nome(i)} (MG)">`).join('')}
+let cLista=-1;
+function setC(i){S.c=i;S.vista=S.vista=='malha'?'lig':S.vista;{const c=D.cons[i],ds=c.d.map(x=>x[0]);if(!c.p.includes(S.o)){const q=c.p.filter(o=>!ds.includes(o)).sort((a,b)=>dm(a,ds[0]).m-dm(b,ds[0]).m);if(q.length){const ant=nome(S.o);S.o=q[q.length>>1];aviso(ant+' não pagou ao '+c.s+' em 2019; a origem passou para '+nome(S.o)+', que pagou. Escolha outra no campo 3.')}}}const ds=D.cons[i].d.map(d=>d[0]);S.d=ds.includes(S.d)?S.d:(ds.length==1?ds[0]:null);S.det=S.d==null?'todos':'lig';S.aberto={};$('#ft').value='';render()}
 function setD(d){S.d=d;S.det=d==null?'todos':'lig';render()}
-$('#reset').onclick=()=>{Object.assign(S,{o:INI.o,c:INI.c,d:INI.d,vista:'malha',det:'lig',aberto:{}});$('#ft').value='';aviso();$('#est').classList.remove('semvias');render(true)};
-$('#vMalha').onclick=()=>{S.vista='malha';render()};$('#vDist').onclick=()=>{S.vista='dist';render()};
+$('#reset').onclick=()=>{Object.assign(S,{o:INI.o,c:INI.c,d:INI.d,vista:'lig',det:'lig',aberto:{}});$('#ft').value='';aviso();$('#est').classList.remove('semvias');render(true)};
+$('#vMalha').onclick=()=>{S.vista='malha';render(true)};$('#vLig').onclick=()=>{S.vista='lig';render(true)};$('#vDist').onclick=()=>{S.vista='dist';render(true)};
 $('#lay').onclick=e=>{const on=$('#est').classList.toggle('semvias');e.currentTarget.setAttribute('aria-pressed',!on)};
 $('#todos').onclick=()=>{S.det='todos';render()};
 $('#fitE').onclick=()=>fitEst();$('#fitD').onclick=()=>enquadraDet();
 $('#ft').addEventListener('input',()=>tabela());
 $('#est').addEventListener('click',e=>{if(arrastou)return;const i=e.target.dataset?.i;if(i!==undefined)setO(+i)});
 $('#est').addEventListener('pointermove',e=>{const i=e.target.dataset?.i,t=$('#tip');if(i===undefined||arr){t.style.display='none';return}
- let s=nome(+i);if(S.vista=='dist'&&S.d!=null)s+=' · '+km(dm(+i,S.d).m)+' até '+nome(S.d);t.textContent=s+' · clique para usar como origem';t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+14+'px'});
+ let s=nome(+i);const cc=D.cons[S.c];if(S.vista!='malha'&&S.d!=null)s+=' · '+km(dm(+i,S.d).m)+' até '+nome(S.d);if(S.vista=='lig')s+=cc.p.includes(+i)?' · pagou ao '+cc.s+' em 2019':' · não pagou ao '+cc.s+' em 2019';t.textContent=s+' · clique para usar como origem';t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+14+'px'});
 $('#est').addEventListener('pointerleave',()=>$('#tip').style.display='none');
 // ---- faixas de distância ----
 const FX=[[25,'#08306b'],[50,'#2c6fb0'],[100,'#6aa5d6'],[200,'#a9cbe8'],[400,'#d5e5f3'],[1e9,'#f1f6fb']];
 const rotF=['0–25 km','25–50 km','50–100 km','100–200 km','200–400 km','> 400 km'];
 const cor=m=>FX.find(f=>m/1000<=f[0])[1];
+let chaveF='';
+function fitLig(c){const pts=[...c.p,...c.d.map(x=>x[0]),S.o].map(i=>D.sede[i]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);fit('est',[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],.18,D.box[2]*.25)}
 function fitEst(){const b=D.box;fit('est',[b[0],b[1],b[0]+b[2],b[1]+b[3]],.04,0)}
 // ---- renderização ----
 let ultimo='';
@@ -259,20 +267,29 @@ function render(forcaE){const c=D.cons[S.c],o=S.o,d=S.d;
   $('#c3d').textContent=o==d?'Mesmo município · 0 km por convenção do modelo':'Modelo: '+km(r.m)+' • Reconstruída: '+(sv?km(sv.m):situ(o,d)[1].toLowerCase());
   const b=$('#c3b');b.hidden=!(sv&&o!=d);if(sv&&o!=d)b.textContent=sg(sv.m-r.m)}
  else{$('#c3').textContent='Escolha um destino';$('#c3d').textContent=c.d.length+' destinos disponíveis no filtro';$('#c3b').hidden=true}
- $('#c4').textContent=c.d.length+(c.d.length>1?' Municípios com Unidades':' Município com Unidades');
+ if(cLista!==S.c){cLista=S.c;listaO(c)}
+ const xd=d!=null&&c.d.find(y=>y[0]===d);
+ if(xd){$('#c4t').textContent='Destino em Foco';$('#c4').textContent=nome(d)+' (MG)'}else{$('#c4t').textContent='Destinos do Consórcio';$('#c4').textContent=c.d.length+(c.d.length>1?' Municípios com Unidades':' Município com Unidades')}
  const pal=['#1f5f96','#2bb6c8','#7fb2d9','#4b8a9c','#a7d3e0','#2a4f6b'];
- $('#c4b').innerHTML=c.d.map((x,k)=>`<i style="width:${x[2]*100}%;background:${pal[k%6]}" title="${nome(x[0])}"></i>`).join('');
- $('#c4d').textContent=c.d.slice(0,3).map(x=>nome(x[0])+' ('+nf(x[1],0)+' h · '+nf(x[2]*100,1)+'%)').join(' • ')+(c.d.length>3?' • +'+(c.d.length-3)+' destinos':'');
+ $('#c4b').innerHTML=c.d.map((x,k)=>`<i style="width:${x[2]*100}%;background:${pal[k%6]};opacity:${xd&&x[0]!==d?.3:1}" title="${nome(x[0])}"></i>`).join('');
+ if(xd)$('#c4d').textContent=xd[3].slice(0,3).map(u=>u[1]+' · CNES '+u[0]+' · '+nf(u[2],0)+' h').join(' • ')+(xd[3].length>3?' • +'+(xd[3].length-3)+' unidades':'')+' • '+nf(xd[2]*100,1)+'% das horas do consórcio';else $('#c4d').textContent=c.d.slice(0,3).map(x=>nome(x[0])+' ('+nf(x[1],0)+' h · '+nf(x[2]*100,1)+'%)').join(' • ')+(c.d.length>3?' • +'+(c.d.length-3)+' destinos':'');
  // mapa estadual
- $('#vMalha').setAttribute('aria-pressed',S.vista=='malha');$('#vDist').setAttribute('aria-pressed',S.vista=='dist');
- $('#vMalha').textContent='Malha rodoviária de Minas'+(S.vista=='malha'?' (Ativo)':'');$('#vDist').textContent='Distâncias até o destino'+(S.vista=='dist'?' (Ativo)':'');
- $('#est').classList.toggle('dist',S.vista=='dist');
- const chaveE=S.vista+'|'+d+'|'+o;if(chaveE!=ultimo){ultimo=chaveE;E.ms.forEach((p,i)=>{p.style.fill=S.vista=='dist'&&d!=null?cor(dm(i,d).m):(i===o?'#dce9f5':'');p.classList.toggle('orig',i===o)});E.ms[o].parentNode.appendChild(E.ms[o])}
- MK.est=[{i:o,cl:'o'}];if(d!=null&&d!=o)MK.est.push({i:d,cl:'d'});
- $('#legE').hidden=S.vista!='dist';
+ [['vLig','lig'],['vDist','dist'],['vMalha','malha']].forEach(([b,v])=>$('#'+b).setAttribute('aria-pressed',S.vista==v));
+ $('#est').classList.toggle('dist',S.vista=='dist');$('#est').classList.toggle('lig',S.vista=='lig');
+ const pgs=new Set(c.p),chaveE=S.vista+'|'+d+'|'+o+'|'+S.c;if(chaveE!=ultimo){ultimo=chaveE;E.ms.forEach((p,i)=>{p.style.fill=S.vista=='dist'&&d!=null?cor(dm(i,d).m):S.vista=='lig'&&pgs.has(i)?'#d6eef1':(i===o?'#dce9f5':'');p.classList.toggle('orig',i===o)});E.ms[o].parentNode.appendChild(E.ms[o])}
+ E.top.innerHTML='';
+ if(S.vista=='lig'){const L=(a,b,cl,op)=>{const[x1,y1]=D.sede[a],[x2,y2]=D.sede[b];el('line',{x1,y1,x2,y2,class:'lg '+cl,'stroke-opacity':op},E.top)};
+  c.p.forEach(i=>{if(i!==o)c.d.forEach(x=>{if(x[0]!==i)L(i,x[0],'p',.3+.45*x[2])})});
+  c.p.forEach(i=>{const[x,y]=D.sede[i];el('circle',{cx:x,cy:y,r:380,class:'lgp'},E.top)});
+  c.d.forEach(x=>{if(x[0]!==o)L(o,x[0],'o',x[0]===d||d==null?1:.45)})}
+ const sb=x=>(x[0]===o?'mesmo município · 0 km':nf(dm(o,x[0]).m/1000,1)+' km de '+nome(o))+' · '+nf(x[1],0)+' h';
+ MK.est=[{i:o,cl:'o',sub:S.vista=='malha'?undefined:''}];
+ if(S.vista=='malha'){if(d!=null&&d!=o)MK.est.push({i:d,cl:'d'})}else c.d.forEach(x=>{if(x[0]!==o||c.d.length>1)MK.est.push({i:x[0],cl:x[0]===d||d==null?'d':'x',sub:sb(x),clic:()=>setD(x[0])})});
+ $('#legE').hidden=S.vista=='malha';
+ if(S.vista=='lig')$('#legE').innerHTML=`<b>Ligações do ${c.s} (linha reta entre sedes; o km é rodoviário)</b><span><i class="ln"></i>${c.p.length} municípios que pagaram em 2019</span><span><i class="ln o"></i>origem em foco (${nome(o)})</span><span><i class="sq"></i>pagou ao consórcio</span>`;else
  $('#legE').innerHTML=d==null?'Escolha um município de destino para colorir as distâncias.':`<b>Distância ao destino (${nome(d)}):</b>`+FX.map((f,k)=>`<span><i style="background:${f[1]};border:1px solid #9fb6cc"></i>${rotF[k]}${k==0?' ('+nome(d)+'/entorno)':''}</span>`).join('');
- $('#rodE').textContent=(S.vista=='malha'?'Malha rodoviária de Minas Gerais ativa (IBGE BC250/2019: federais, estaduais e demais vias). ':'Cores: distância original do Distbrasil de cada sede até a sede de '+(d==null?'destino':nome(d))+'. ')+'Clique em qualquer município para usá-lo como origem da consulta.';
- if(forcaE||!VB.est)fitEst();else marcas('est');
+ $('#rodE').textContent=S.vista=='lig'?`Cada linha liga a sede de um município que pagou ao ${c.s} em 2019 à sede onde o consórcio tinha unidades com horas SUS (pinos). Clique num pino para ver o destino ou num município para usá-lo como origem.`:(S.vista=='malha'?'Malha rodoviária de Minas Gerais ativa (IBGE BC250/2019: federais, estaduais e demais vias). ':'Cores: distância original do Distbrasil de cada sede até a sede de '+(d==null?'destino':nome(d))+'. ')+'Clique em qualquer município para usá-lo como origem da consulta.';
+ if(forcaE||!VB.est||chaveF!==S.vista+'|'+S.c){chaveF=S.vista+'|'+S.c;S.vista=='malha'?fitEst():fitLig(c)}else marcas('est');
  // tabela
  $('#tT').textContent=`Destinos do Consórcio Selecionado (${c.s}) para Origem: ${nome(o)}`;
  $('#tTd').textContent=c.d.length+(c.d.length>1?' destinos com unidades de saúde':' destino com unidade de saúde')+' • '+nf(c.h,0)+' horas SUS semanais totais';
