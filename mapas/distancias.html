@@ -257,8 +257,17 @@ combo('fc','lc',()=>D.cons.map((c,k)=>({t:rot(c)+' '+c.d.map(x=>nome(x[0])).join
 combo('fo','lo',()=>{const c=D.cons[S.c],pg=new Set(c.p),it=i=>({t:nome(i)+' (MG)',e:[nome(i),nome(i)+' (MG)'],v:i,on:i==S.o,h:`${nome(i)} (MG)${pg.has(i)?`<span class="pg">pagou</span>`:''}`});
  return[{g:`Pagaram ao ${c.s} em 2019 (${c.p.length})`},...[...c.p].sort((a,b)=>nome(a).localeCompare(nome(b),'pt')).map(it),{g:'Demais municípios'},...ordO.filter(i=>!pg.has(i)).map(it)]},
  i=>{aviso();i!==S.o?setO(i):render()});
+function situacaoPagamento(consorcio,origem){
+ if(consorcio.x.includes(origem)) return 'indeterminado';
+ return consorcio.p.includes(origem)?'sim':'nao';
+}
+function textoPagamento(consorcio,origem){
+ const situacao=situacaoPagamento(consorcio,origem);
+ if(situacao==='indeterminado') return 'pagamento indeterminado ao '+consorcio.s+' em 2019';
+ return (situacao==='sim'?'pagou ao ':'não pagou ao ')+consorcio.s+' em 2019';
+}
 function setO(i){S.o=i;S.det=S.d==null?'todos':'lig';render()}
-function setC(i){S.c=i;S.vista=S.vista=='malha'?'lig':S.vista;{const c=D.cons[i],ds=c.d.map(x=>x[0]);if(!c.p.includes(S.o)){const q=c.p.filter(o=>!ds.includes(o)).sort((a,b)=>dm(a,ds[0]).m-dm(b,ds[0]).m);if(q.length){const ant=nome(S.o);S.o=q[q.length>>1];aviso(ant+' não pagou ao '+c.s+' em 2019; a origem passou para '+nome(S.o)+', que pagou. Escolha outra no campo 3.')}}}const ds=D.cons[i].d.map(d=>d[0]);S.d=ds.includes(S.d)?S.d:(ds.length==1?ds[0]:null);S.det=S.d==null?'todos':'lig';S.aberto={};$('#ft').value='';render()}
+function setC(i){S.c=i;S.vista=S.vista=='malha'?'lig':S.vista;{const c=D.cons[i],ds=c.d.map(x=>x[0]);if(!c.p.includes(S.o)){const q=c.p.filter(o=>!ds.includes(o)).sort((a,b)=>dm(a,ds[0]).m-dm(b,ds[0]).m);if(q.length){const anterior=nome(S.o)+' · '+textoPagamento(c,S.o);S.o=q[q.length>>1];aviso(anterior+'. A origem passou para '+nome(S.o)+', que pagou. Escolha outra no campo 3.')}}}const ds=D.cons[i].d.map(d=>d[0]);S.d=ds.includes(S.d)?S.d:(ds.length==1?ds[0]:null);S.det=S.d==null?'todos':'lig';S.aberto={};$('#ft').value='';render()}
 function setD(d){S.d=d;S.det=d==null?'todos':'lig';render()}
 $('#reset').onclick=()=>{Object.assign(S,{o:INI.o,c:INI.c,d:INI.d,vista:'lig',det:'lig',aberto:{}});$('#ft').value='';aviso();$('#est').classList.remove('semvias');render(true)};
 $('#vMalha').onclick=()=>{S.vista='malha';render(true)};$('#vLig').onclick=()=>{S.vista='lig';render(true)};$('#vDist').onclick=()=>{S.vista='dist';render(true)};
@@ -268,7 +277,7 @@ $('#fitE').onclick=()=>fitEst();$('#fitD').onclick=()=>enquadraDet();
 $('#ft').addEventListener('input',()=>tabela());
 $('#est').addEventListener('click',e=>{if(arrastou)return;const i=e.target.dataset?.i;if(i!==undefined)setO(+i)});
 $('#est').addEventListener('pointermove',e=>{const i=e.target.dataset?.i,t=$('#tip');if(i===undefined||arr){t.style.display='none';return}
- let s=nome(+i);const cc=D.cons[S.c];if(S.vista!='malha'&&S.d!=null)s+=' · '+km(dm(+i,S.d).m)+' até '+nome(S.d);if(S.vista=='lig')s+=cc.p.includes(+i)?' · pagou ao '+cc.s+' em 2019':' · não pagou ao '+cc.s+' em 2019';t.textContent=s+' · clique para usar como origem';t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+14+'px'});
+ let s=nome(+i);const cc=D.cons[S.c];if(S.vista!='malha'&&S.d!=null)s+=' · '+km(dm(+i,S.d).m)+' até '+nome(S.d);if(S.vista=='lig')s+=' · '+textoPagamento(cc,+i);t.textContent=s+' · clique para usar como origem';t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+14+'px'});
 $('#est').addEventListener('pointerleave',()=>$('#tip').style.display='none');
 // ---- faixas de distância ----
 const FX=[[25,'#08306b'],[50,'#2c6fb0'],[100,'#6aa5d6'],[200,'#a9cbe8'],[400,'#d5e5f3'],[1e9,'#f1f6fb']];
@@ -283,7 +292,7 @@ function render(forcaE){const c=D.cons[S.c],o=S.o,d=S.d;
  $('#fo').value=nome(o)+' (MG)';$('#fc').value=rot(c);
  $('#fd').innerHTML=(c.d.length>1?`<option value="">${d==null?'Escolha um destino':'Todos os destinos'} (${c.d.length})</option>`:'')+c.d.map(x=>`<option value="${x[0]}"${x[0]===d?' selected':''}>${nome(x[0])} (MG)</option>`).join('');
  $('#fdt').hidden=d==null;$('#fdt').textContent=c.d.length==1?'Destino único':'Selecionado';
- const pago=c.p.includes(o)?'pagou ao consórcio em 2019':c.x.includes(o)?'pagamento indeterminado em 2019':'sem pagamento ao consórcio em 2019';
+ const pago=textoPagamento(c,o);
  $('#c1').textContent=nome(o)+' (MG)';$('#c1d').textContent='Sede municipal • IBGE '+D.munis[o][0]+' • '+pago;
  $('#c2').textContent=c.s;$('#c2d').textContent=nf(c.h,0)+' horas SUS semanais totais • '+c.d.length+(c.d.length>1?' destinos ativos':' destino ativo');
  if(d!=null){const r=dm(o,d),sv=salva(o,d);$('#c3').textContent=nome(o)+' ↔ '+nome(d);
@@ -310,9 +319,9 @@ function render(forcaE){const c=D.cons[S.c],o=S.o,d=S.d;
  if(S.vista=='malha'){if(d!=null&&d!=o)MK.est.push({i:d,cl:'d'})}else c.d.forEach(x=>{if(x[0]!==o||c.d.length>1)MK.est.push({i:x[0],cl:x[0]===d||d==null?'d':'x',sub:curto?'':sb(x),clic:()=>setD(x[0])})});
  MK.est.push(MK.est.shift());  // origem desenhada por último: pino sempre visível sobre rótulos vizinhos
  $('#legE').hidden=S.vista=='malha';
- if(S.vista=='lig')$('#legE').innerHTML=`<b>Ligações do ${c.s} (linha reta entre sedes; o km é rodoviário)</b><span><i class="ln"></i>${c.p.length} municípios que pagaram em 2019</span><span><i class="ln o"></i>origem em foco (${nome(o)})</span><span><i class="sq"></i>pagou ao consórcio</span>`;else
+ if(S.vista=='lig')$('#legE').innerHTML=`<b>Ligações do ${c.s} (linha reta entre sedes; o km é rodoviário)</b><span><i class="ln"></i>${c.p.length} ${c.p.length===1?'município pagou':'municípios pagaram'} ao ${c.s} em 2019</span><span><i class="ln o"></i>origem em foco (${nome(o)})</span><span><i class="sq"></i>pagou ao consórcio</span>`;else
  $('#legE').innerHTML=d==null?'Escolha um município de destino para colorir as distâncias.':`<b>Distância ao destino (${nome(d)}):</b>`+FX.map((f,k)=>`<span><i style="background:${f[1]};border:1px solid #9fb6cc"></i>${rotF[k]}${k==0?' ('+nome(d)+'/entorno)':''}</span>`).join('');
- $('#rodE').textContent=S.vista=='lig'?`Cada linha liga a sede de um município que pagou ao ${c.s} em 2019 à sede onde o consórcio tinha unidades com horas SUS (pinos). Clique num pino para ver o destino ou num município para usá-lo como origem.`:(S.vista=='malha'?'Malha rodoviária de Minas Gerais ativa (IBGE BC250/2019: federais, estaduais e demais vias). ':'Cores: distância original do Distbrasil de cada sede até a sede de '+(d==null?'destino':nome(d))+'. ')+'Clique em qualquer município para usá-lo como origem da consulta.';
+ $('#rodE').textContent=S.vista=='lig'?`As linhas mostram os destinos clínicos considerados no cálculo da distância para cada município. O pagamento é registrado por consórcio. Clique em um pino para ver o destino ou em um município para usá-lo como origem.`:(S.vista=='malha'?'Malha rodoviária de Minas Gerais ativa (IBGE BC250/2019: federais, estaduais e demais vias). ':'Cores: distância original do Distbrasil de cada sede até a sede de '+(d==null?'destino':nome(d))+'. ')+'Clique em qualquer município para usá-lo como origem da consulta.';
  const fora=VB.est&&S.vista!='malha'&&[o,...c.d.map(x=>x[0])].some(i=>{const[x,y]=D.sede[i],v=VB.est,[rt,rb]=reserva('est'),m=v[2]*.03;return x<v[0]+m||x>v[0]+v[2]-m||y<v[1]+v[3]*rt||y>v[1]+v[3]*(1-rb)});  // fora da área útil (sob controles ou legenda conta como fora)
  if(forcaE||!VB.est||fora||chaveF!==S.vista+'|'+S.c){chaveF=S.vista+'|'+S.c;S.vista=='malha'?fitEst():fitLig(c)}else marcas('est');
  // tabela
@@ -372,7 +381,7 @@ async function reconstruir(o,d){if(o==d||salva(o,d))return;const k=chave(o,d),q=
  delete S.calc[k];render()}
 // ---- CSV da seleção ----
 $('#csv').onclick=()=>{const c=D.cons[S.c],o=S.o,cab=['origem_ibge','origem','cnpj_raiz_8','consorcio','destino_ibge','destino','destino_em_foco','horas_sus_semanais','parcela_horas','unidades_cnes_horas','km_modelo_distbrasil','km_reconstruido_osrm','diferenca_km','situacao_rota','consulta_origem_ibge','consulta_destino_ibge','fonte_reconstrucao','data_consulta','url_consulta','pagamento_municipal_2019'];
- const pg=c.p.includes(o)?'sim':c.x.includes(o)?'indeterminado':'nao',n3=v=>v==null?'':(v/1000).toFixed(3).replace('.',',');
+ const pg=situacaoPagamento(c,o),n3=v=>v==null?'':(v/1000).toFixed(3).replace('.',',');
  const ls=c.d.map(x=>{const d=x[0],r=dm(o,d),sv=o==d?null:salva(o,d);return[D.munis[o][0],nome(o),c.r,c.s,D.munis[d][0],nome(d),d===S.d?'sim':'nao',x[1],x[2].toFixed(6).replace('.',','),x[3].map(u=>u[0]+' '+u[1]+' ('+u[2]+' h)').join(' | '),n3(r.m),n3(sv?.m),sv?n3(sv.m-r.m):'',situ(o,d)[1],r.q?D.munis[r.q[0]][0]:'',r.q?D.munis[r.q[1]][0]:'',sv?.fonte||'',sv?.dt||'',sv?.url||'',pg]});
  const txt='﻿'+[cab,...ls].map(l=>l.map(v=>{v=String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=`mapa2_${sem(nome(o)).replace(/\W+/g,'-')}_${sem(c.s).replace(/\W+/g,'-')}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
